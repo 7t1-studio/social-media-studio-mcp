@@ -13,7 +13,8 @@ install or run locally.
 
 | | |
 |---|---|
-| Endpoint | `https://api.so-me.studio/mcp` |
+| Endpoint | `https://api.so-me.studio/mcp/assistant` |
+| Tools | 79, the same as in our Claude and ChatGPT listings |
 | Transport | Streamable HTTP (POST, stateless) |
 | Auth | OAuth 2.1 with PKCE, or an API key in the `X-API-Key` header |
 | Docs | https://docs.so-me.studio/mcp/overview |
@@ -27,8 +28,14 @@ install or run locally.
 - Build threads for X, Threads, Bluesky and Mastodon, add a first comment, save drafts.
 - Upload media and check it against each platform's limits before posting.
 - List what is on the calendar, retry failed posts.
-- Read the unified inbox and reply, look at analytics per platform, get best times to post,
-  write captions with AI, manage link-in-bio pages, team members and webhooks.
+- Read the unified inbox and comments and reply, hide, assign or close them.
+- Look at analytics for the workspace, each account and each post.
+- Approve or reject posts, write notes on them for the team, and manage Platform Sync and
+  Auto-share rules.
+
+Your own agent needs more, such as link-in-bio pages, AI captions or webhooks? The full catalog of
+over 200 tools is at `https://api.so-me.studio/mcp`. Some clients cannot take that many: VS Code
+allows 128 tools in one request.
 
 ## Requirements
 
@@ -47,7 +54,7 @@ and add:
   "mcpServers": {
     "social-media-studio": {
       "type": "streamableHttp",
-      "url": "https://api.so-me.studio/mcp",
+      "url": "https://api.so-me.studio/mcp/assistant",
       "headers": { "X-API-Key": "sk_live_your_key" }
     }
   }

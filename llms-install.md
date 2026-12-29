@@ -14,7 +14,7 @@ the MCP settings.
      "mcpServers": {
        "social-media-studio": {
          "type": "streamableHttp",
-         "url": "https://api.so-me.studio/mcp",
+         "url": "https://api.so-me.studio/mcp/assistant",
          "headers": { "X-API-Key": "<the user's key>" },
          "disabled": false
        }
