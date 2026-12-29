@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "studio.so-me/social-media-studio",
+  "title": "Social media studio",
+  "description": "Schedule and publish posts on 18 social platforms, manage drafts, inbox, media and analytics.",
+  "version": "1.1.0",
+  "websiteUrl": "https://docs.so-me.studio/mcp/overview",
+  "icons": [
+    {
+      "src": "https://so-me.studio/brand/so-me-studio-icon-square-light.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"],
+      "theme": "light"
+    },
+    {
+      "src": "https://so-me.studio/brand/so-me-studio-icon-square-dark.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.so-me.studio/mcp/assistant",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Social media studio API key (sk_live_...) from app.so-me.studio/settings?tab=api. Needs a paid plan (Lite, Creator, Standard, Advanced or Lifetime).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "studio.so-me/auth": {
+        "alternative": "OAuth 2.1 with PKCE (S256) instead of X-API-Key, for clients that support MCP authorization",
+        "authorizationServerMetadata": "https://api.so-me.studio/.well-known/oauth-authorization-server",
+        "protectedResourceMetadata": "https://api.so-me.studio/.well-known/oauth-protected-resource/mcp/assistant",
+        "scope": "mcp"
+      },
+      "studio.so-me/endpoints": {
+        "assistant": "https://api.so-me.studio/mcp/assistant",
+        "full": "https://api.so-me.studio/mcp",
+        "directory": "https://api.so-me.studio/mcp/directory",
+        "posting": "https://api.so-me.studio/mcp/posting"
+      }
+    }
+  }
+}
